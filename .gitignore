@@ -1,0 +1,64 @@
+# ============================
+# Python & PyTorch ignores
+# ============================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so
+*.dll
+*.log
+
+# ============================
+# Virtual environments
+# ============================
+venv/
+lcm_venv/
+env/
+*.env
+
+# ============================
+# Checkpoints & weights
+# ============================
+outputs/
+checkpoints/
+*.pt
+*.bin
+*.ckpt
+*.safetensors
+*.h5
+
+# ============================
+# Data & cache
+# ============================
+data/train/
+data/val/
+data/test/
+*.csv
+*.zip
+*.tar
+*.npy
+*.npz
+*.pkl
+.DS_Store
+
+# ============================
+# HuggingFace / PyTorch caches
+# ============================
+.cache/
+huggingface/
+~/
+*.lock
+
+# ============================
+# IDE / Editor
+# ============================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# ============================
+# System
+# ============================
+Thumbs.db

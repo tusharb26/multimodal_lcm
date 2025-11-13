@@ -1,0 +1,11 @@
+torch==2.4.0
+torchvision
+torchaudio
+transformers==4.44.2
+pillow
+tqdm
+datasets
+sacrebleu
+sentencepiece
+accelerate
+opencv-python

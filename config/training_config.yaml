@@ -1,0 +1,77 @@
+# ======================================================
+# TRAINING CONFIGURATION — Multimodal LCM (English → Hindi)
+# ======================================================
+
+# -------------------------------
+# DATA SETTINGS
+# -------------------------------
+data:
+  train_csv: "data/train/train_data.csv"
+  val_csv: "data/val/val_data.csv"
+  test_csv: "data/test/test_data.csv"
+  image_root: "data/train/images"   # or "data/images" if all images are in one place
+  batch_size: 1                     # safe for 6GB GPU
+  num_workers: 2
+  pin_memory: true
+
+# -------------------------------
+# TRAINING PARAMETERS
+# -------------------------------
+training:
+  num_epochs: 10
+  lr: 2e-5
+  weight_decay: 0.01
+  warmup_ratio: 0.1
+  gradient_accumulation_steps: 4    # simulates batch size of 4
+  clip_grad_norm: 1.0
+  label_smoothing: 0.1
+  grad_checkpointing: true
+  seed: 42
+
+# Mixed precision
+mixed_precision:
+  enabled: true
+  dtype: "fp16"
+
+# -------------------------------
+# CHECKPOINTING
+# -------------------------------
+checkpoints:
+  output_dir: "outputs/checkpoints"
+  save_best_only: true
+  save_every: 1
+  resume_from: null
+  max_to_keep: 3
+
+# -------------------------------
+# SCHEDULER
+# -------------------------------
+scheduler:
+  type: "linear"
+  warmup_ratio: 0.1
+
+# -------------------------------
+# EVALUATION
+# -------------------------------
+evaluation:
+  eval_every: 1
+  compute_bleu: true
+  metrics: ["BLEU"]
+  save_results_dir: "outputs/results"
+  early_stopping_patience: 3
+
+# -------------------------------
+# LOGGING & MONITORING
+# -------------------------------
+logging:
+  print_every: 100
+  save_loss_curve: true
+  log_dir: "outputs/logs"
+  wandb: false
+  project_name: "Multimodal_LCM_EngHin"
+
+# -------------------------------
+# DEVICE SETTINGS
+# -------------------------------
+device: "cuda"
+torch_benchmark: true

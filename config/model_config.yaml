@@ -1,0 +1,60 @@
+# ======================================================
+# MODEL CONFIGURATION — Multimodal LCM (English → Hindi)
+# ======================================================
+
+model_name: "MultimodalLCM"
+description: "Multimodal Large Concept Model using mT5-base encoder-decoder with CLIP and Cross-Attention Fusion"
+
+# -------------------------------
+# TEXT ENCODER (mT5)
+# -------------------------------
+text_encoder:
+  model_name: "google/mt5-base"
+  max_length: 160              # fits comfortably on RTX 3050 (6GB)
+  dropout: 0.1
+  freeze_encoder: false
+
+# -------------------------------
+# IMAGE ENCODER (CLIP)
+# -------------------------------
+image_encoder:
+  model_name: "openai/clip-vit-base-patch32"
+  freeze: true                 # saves memory
+  image_size: 224
+  image_embed_dim: 512
+
+# -------------------------------
+# FUSION MODULE (Cross-Attention)
+# -------------------------------
+fusion:
+  fusion_dim: 768              # mT5-base hidden size
+  num_heads: 12
+  num_layers: 2
+  dropout: 0.1
+  use_layer_norm: true
+
+# -------------------------------
+# DECODER (mT5)
+# -------------------------------
+decoder:
+  beam_size: 4
+  max_gen_len: 64
+
+# -------------------------------
+# OPTIMIZATION SETTINGS
+# -------------------------------
+optimizer:
+  type: "AdamW"
+  lr: 2e-5
+  weight_decay: 0.01
+
+scheduler:
+  type: "linear"
+  warmup_ratio: 0.1
+
+# -------------------------------
+# DEVICE SETTINGS
+# -------------------------------
+device: "cuda"
+mixed_precision: true
+gradient_checkpointing: true
